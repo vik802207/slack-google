@@ -257,6 +257,14 @@ async function checkGoogleSpend() {
 
 // ⏰ Run every 1 minute
 
+app.get("/", async (req, res) => {
+  res.send("Testing Google Spend...");
+})
+
+cron.schedule("*/1 * * * *", async () => {
+  console.log("⏱ Cron job started at", now());
+})
+
 
 let isCronRunning = false;
 function now() {
